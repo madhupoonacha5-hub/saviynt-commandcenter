@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>SAM Command Center Simulator (Illustrative)</title>
+<meta name="claude:search" content="Interactive simulator for a support account management leader: a Sev-1 incident command replay with triage, an approval gate, an executive update and a playbook item, plus a thematic analysis view that clusters tickets into ranked themes with an engineering-ready summary. Illustrative synthetic data. Resembles an incident war-room and support analytics dashboard.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f8fa;--card:#fff;--tx:#1b2430;--mu:#5a6877;--ac:#1f8f9a;--nv:#1f3f6e;--bd:#d6dee5;--g:#2e9e5b;--a:#c98a00;--r:#d64545;--t1:#1f8f9a;--t2:#7a5ccf;--t3:#d9822b;--t0:#9aa7b4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1720;--card:#18222e;--tx:#e6edf3;--mu:#9aa9b8;--ac:#4fc3cf;--nv:#8fb4ee;--bd:#2c3a49;--t1:#4fc3cf;--t2:#a48cf0;--t3:#f0a05a;--t0:#6b7a8a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.45 Inter,system-ui,sans-serif}
+.w{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:0;color:var(--nv)}.sub{color:var(--mu);font-size:12px;margin:2px 0 12px}
+button,select{font:inherit}
+.btn{padding:6px 12px;border-radius:8px;border:1px solid var(--bd);background:var(--card);color:var(--tx);cursor:pointer}
+.btn.on,.btn.pri{background:var(--ac);color:#fff;border-color:var(--ac)}.btn.bad{border-color:var(--r);color:var(--r)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px;margin-bottom:12px}
+.stage{animation:in .45s ease}@keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+h3{margin:0 0 6px;font-size:15px;color:var(--nv)}
+.ck{list-style:none;padding:0;margin:6px 0}.ck li{padding:3px 0;border-bottom:1px dashed var(--bd)}
+.ok{color:var(--g);font-weight:700}.wn{color:var(--a);font-weight:700}.no{color:var(--r);font-weight:700}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.opt{border:1px solid var(--bd);border-radius:8px;padding:10px}
+.pill{padding:1px 8px;border-radius:9px;color:#fff;font-size:12px;display:inline-block}
+.clock{font:700 13px ui-monospace,monospace;background:var(--nv);color:#fff;border-radius:6px;padding:2px 8px}
+.mono{font:12px ui-monospace,monospace;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:8px;white-space:pre-wrap}
+.note{font-size:12px;color:var(--mu)}
+.tk{display:flex;flex-wrap:wrap;gap:4px}.chip{width:26px;height:20px;border-radius:4px;background:var(--t0);transition:background .5s}
+.grp{border:1px solid var(--bd);border-radius:8px;padding:8px;flex:1;min-width:200px}
+.sc{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:520px}th,td{padding:5px 8px;border-bottom:1px solid var(--bd);text-align:left;font-size:13px}th{color:var(--mu)}
+tr.sel{background:var(--bg)}tr.rw{cursor:pointer}
+.bar{height:10px;border-radius:5px;background:var(--ac)}
+</style></head><body><div class="w">
+<h1>SAM Command Center Simulator</h1>
+<div class="sub"><b>Illustrative only.</b> Generic, synthetic scenarios and data. Not customer data and not a description of any vendor's product behavior.</div>
+<div class="card row"><button class="btn pri" id="pp" onclick="toggleAuto()">Pause</button><button class="btn" onclick="startAuto()">Restart demo</button>
+<select class="btn" onchange="run.speed=+this.value"><option value="0.7">Slower</option><option value="1" selected>Normal</option><option value="1.6">Faster</option></select>
+<div id="nar" style="flex:1;min-width:220px;font-size:13px"></div>
+<div style="width:100%;height:4px;background:var(--bd);border-radius:2px"><div id="pg" style="height:4px;width:0;background:var(--ac);border-radius:2px;transition:width .4s"></div></div></div>
+<div class="row" style="margin-bottom:12px"><button class="btn" id="b_m1" onclick="stopAuto();tab('m1')">1. Sev-1 command replay</button><button class="btn" id="b_m2" onclick="stopAuto();tab('m2')">2. Thematic analysis</button></div>
+
+<div id="m1">
+<div class="card"><div class="row"><b>Scenario:</b> Monday morning. The provisioning queue stalls for a large financial-services customer during a bulk onboarding wave (~1,800 access requests waiting). <span class="clock" id="clk">08:02</span></div>
+<div class="row" style="margin-top:8px"><span class="note">Step through manually:</span>
+<button class="btn" onclick="stopAuto();showStage(1)">Triage</button><button class="btn" onclick="stopAuto();showStage(2)">Approval gate</button><button class="btn" onclick="stopAuto();showStage(3)">Exec update</button><button class="btn" onclick="stopAuto();showStage(4)">RCA to playbook</button></div></div>
+
+<div class="card stage" id="s1" style="display:none"><h3>Stage 1: Blast-radius triage</h3>
+<ul class="ck"><li><span class="ok">PASS</span> Customer directory bind tests: healthy, 0 failures in last 30 min</li><li><span class="ok">PASS</span> HR source feed: delivered on time</li><li><span class="wn">WARN</span> Other tenants on the same worker pool: 2 of 14 show rising queue depth</li><li><span class="wn">WARN</span> Recent change: worker-pool configuration deployed at 07:10</li></ul>
+<div><b>Verdict:</b> not customer-side. Isolated to the provisioning worker pool after the 07:10 change. Blast radius: 3 tenants, 1 Diamond account.</div></div>
+
+<div class="card stage" id="s2" style="display:none"><h3>Stage 2: "Do No Harm" approval gate</h3>
+<div class="two"><div class="opt"><b>Option A: blind restart</b><div class="note">Fast, but in-flight tasks may replay.</div><div style="margin:6px 0"><button class="btn bad" id="bA" onclick="stopAuto();blind()">Try it</button></div></div>
+<div class="opt"><b>Option B: bounded drain</b><ul class="ck" style="margin:4px 0"><li>Queue snapshot taken <span class="ok" id="g1">pending</span></li><li>Tasks verified idempotent <span class="ok" id="g2">pending</span></li><li>Rollback plan defined <span class="ok" id="g3">pending</span></li><li>Director approval <span class="ok" id="g4">pending</span></li></ul>
+<button class="btn pri" id="bB" onclick="stopAuto();approve()">Approve bounded drain</button></div></div>
+<div id="gateOut" class="mono" style="margin-top:8px">Choose a mitigation. Nothing runs without the gate.</div></div>
+
+<div class="card stage" id="s3" style="display:none"><h3>Stage 3: Executive stakeholder update</h3><div class="mono" id="upd"></div></div>
+
+<div class="card stage" id="s4" style="display:none"><h3>Stage 4: RCA codified into a playbook</h3>
+<div class="two"><div class="opt"><b>Root cause (illustrative)</b><div class="note" style="margin-top:4px">A configuration change reduced worker capacity under bulk-intake load. No alert existed on queue-depth growth rate, so detection relied on customer reports.</div></div>
+<div class="opt"><b>Playbook item PB-017: Provisioning queue stall</b><div class="mono" style="margin-top:4px">Trigger: queue depth growing 3x baseline for 10 min
+1. Confirm customer directory and HR feed health
+2. Check recent worker-pool changes
+3. Pause new intake, snapshot queue
+4. Bounded drain in batches; verify each batch
+DO NOT: restart workers blindly
+Owner: SAM on call | Approver: Director</div></div></div>
+<div class="note" style="margin-top:8px"><b>Prevention actions:</b> alert on queue-depth growth rate; add worker-capacity check to the pre-change checklist; push PB-017 and the checklist item to every Diamond account's upgrade-readiness review.</div>
+<div class="row" style="margin-top:8px"><div class="card" style="margin:0"><b id="mt">MTTR 47 min</b><div class="note">Illustrative baseline for similar incidents: 62 min (about 24% faster)</div></div></div></div>
+</div>
+
+<div id="m2" style="display:none">
+<div class="card"><div class="row"><b>Scenario:</b> 42 tickets from 8 customers this quarter. Do they share causes?
+<button class="btn" onclick="stopAuto();setPhase('raw')">Raw</button><button class="btn" onclick="stopAuto();setPhase('cluster')">Cluster</button><button class="btn" onclick="stopAuto();setPhase('rank')">Rank</button>
+<span class="note">Rank by:</span><button class="btn" id="r_count" onclick="stopAuto();setMode('count')">Ticket count</button><button class="btn on" id="r_imp" onclick="stopAuto();setMode('imp')">Customer impact</button></div></div>
+<div class="card" id="tg"></div>
+<div class="card sc" id="th" style="display:none"></div>
+<div class="card" id="sp" style="display:none"></div>
+</div>
+</div>
+
+<script>
+var run={tok:0,speed:1,paused:false,on:false,stop:false},cur="m1",stage=0,approved=false,blinded=false;
+function $(i){return document.getElementById(i)}
+function nar(t){$("nar").textContent=t}
+function wait(ms){return new Promise(function(r){var t0=Date.now();(function f(){if(run.stop)return r();if(run.paused){t0+=100;return setTimeout(f,100)}if((Date.now()-t0)*run.speed>=ms)return r();setTimeout(f,100)})()})}
+function tab(t){cur=t;$("m1").style.display=t=="m1"?"":"none";$("m2").style.display=t=="m2"?"":"none";$("b_m1").className="btn"+(t=="m1"?" on":"");$("b_m2").className="btn"+(t=="m2"?" on":"");if(t=="m2")r2()}
+/* Module 1 */
+var clocks=["08:02","08:12","08:20","08:25","08:49"];
+function addMin(h,m){var a=h.split(":"),t=+a[0]*60+ +a[1]+m;return("0"+Math.floor(t/60)).slice(-2)+":"+("0"+t%60).slice(-2)}
+function showStage(n){stage=n;for(var i=1;i<=4;i++)$("s"+i).style.display=i<=n?"":"none";$("clk").textContent=clocks[n];if(n>=3)renderUpd()}
+function blind(){blinded=true;$("gateOut").innerHTML='<span class="no">BLOCKED.</span> Blind restart rejected by the gate: in-flight provisioning tasks could replay, creating duplicate entitlements and audit exceptions. Use a bounded mitigation.'}
+function approve(){["g1","g2","g3","g4"].forEach(function(i){$(i).textContent="done"});approved=true;$("clk").textContent=clocks[2];$("gateOut").innerHTML='<span class="ok">APPROVED.</span> Pause intake, drain in verified batches, rollback ready. Approver: Director, SAM. Executing at '+clocks[2]+'.'}
+function renderUpd(){var nx=addMin(clocks[3],30);$("upd").textContent="To: CISO, CIO (customer)   Sent: "+clocks[3]+"\nSubject: Provisioning delay: status update\n\n1. Impact: new-hire access requests are delayed; existing access is unaffected. No data loss.\n2. Cause and action: "+(approved?"isolated to a platform worker pool after a configuration change; a controlled, verified drain is in progress (about 40% complete).":"isolated to a platform worker pool after a configuration change; a controlled mitigation is awaiting approval.")+"\n3. Next update: "+nx+" (30 minutes), or sooner on any change."}
+/* Module 2 */
+var cust={C1:[1200,60],C2:[900,120],C3:[800,90],C4:[650,200],C5:[500,150],C6:[450,300],C7:[300,240],C8:[250,330]};
+var TH=[{k:"A",c:"var(--t1)",name:"Large-batch directory sync timeouts",n:15,cu:["C4","C6","C7","C8"],sv:[0,4,11],area:"Directory integration",sym:"Scheduled sync jobs on large identity batches time out; retries leave partial loads.",rep:"1. Run a full sync against a directory with 50K+ identities.\n2. Observe the job exceed its timeout at the read stage.\n3. Compare record counts before and after.",hyp:"Page size and timeout defaults are tuned for smaller batches; there is no incremental checkpoint.",ask:"Add checkpointed batch processing and configurable timeouts; alert on job-duration drift.",acc:"A 50K batch completes without manual retry; a failed run resumes from its checkpoint."},
+{k:"B",c:"var(--t2)",name:"Post-upgrade connector and certificate failures",n:11,cu:["C1","C2","C3","C5"],sv:[3,6,2],area:"Upgrade readiness",sym:"Integrations fail within a day of a release upgrade because of expired certificates or deprecated connector settings.",rep:"1. Upgrade a tenant that has legacy connector settings.\n2. Run the connector health check.\n3. Observe the handshake or authentication failure.",hyp:"Pre-upgrade validation does not check certificate expiry or deprecated configuration.",ask:"Add a pre-upgrade readiness check (certificate expiry, deprecated settings) with a warn-or-block gate.",acc:"A readiness report is produced before every upgrade; zero certificate-related tickets across two releases."},
+{k:"C",c:"var(--t3)",name:"Approval workflow latency at peak load",n:9,cu:["C2","C3","C6"],sv:[0,2,7],area:"Workflow engine",sym:"Approval tasks take minutes to appear during large certification campaigns.",rep:"1. Launch a campaign with 20K+ review items.\n2. Measure approval-task creation latency.\n3. Compare with off-peak latency.",hyp:"Interactive approvals share a queue with bulk campaign jobs.",ask:"Give interactive approvals a priority queue and define a latency objective.",acc:"p95 approval-task latency stays under the agreed threshold during peak campaigns."}];
+TH.forEach(function(t){t.arr=t.cu.reduce(function(s,c){return s+cust[c][0]},0);t.ren=Math.min.apply(null,t.cu.map(function(c){return cust[c][1]}));t.sw=3*t.sv[0]+2*t.sv[1]+t.sv[2]});
+var maxA=Math.max.apply(null,TH.map(function(t){return t.arr})),maxS=Math.max.apply(null,TH.map(function(t){return t.sw}));
+TH.forEach(function(t){t.imp=Math.round(100*(.5*t.arr/maxA+.3*t.sw/maxS+.2*(1-t.ren/365)))});
+var seed=11;function rnd(){seed=(seed*16807)%2147483647;return(seed-1)/2147483646}
+var tix=[];TH.forEach(function(t){for(var i=0;i<t.n;i++)tix.push(t.k)});for(var i=0;i<7;i++)tix.push("X");
+for(var i=tix.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1)),x=tix[i];tix[i]=tix[j];tix[j]=x}
+var phase="raw",mode="imp",selK=null,sponsored=false;
+function colOf(k){var t=TH.filter(function(z){return z.k==k})[0];return t?t.c:"var(--t0)"}
+function setPhase(p){phase=p;r2()}function setMode(m){mode=m;r2()}
+function select(k){selK=k;r2()}
+function sponsor(){sponsored=true;r2()}
+function r2(){$("r_count").className="btn"+(mode=="count"?" on":"");$("r_imp").className="btn"+(mode=="imp"?" on":"");
+var g=$("tg"),h="";
+if(phase=="raw"){h='<div class="note" style="margin-bottom:6px">42 tickets, 8 customers: each looks like a one-off.</div><div class="tk">'+tix.map(function(){return'<div class="chip"></div>'}).join("")+'</div>'}
+else{h='<div class="note" style="margin-bottom:6px">Clustered by symptom, component and log signature.</div><div class="row" style="align-items:stretch">'+TH.map(function(t){return'<div class="grp"><b style="color:'+t.c+'">Theme '+t.k+'</b> <span class="note">'+t.name+'</span><div class="tk" style="margin-top:6px">'+tix.filter(function(z){return z==t.k}).map(function(){return'<div class="chip" style="background:'+t.c+'"></div>'}).join("")+'</div></div>'}).join("")+'<div class="grp"><b>Unclustered</b> <span class="note">one-offs</span><div class="tk" style="margin-top:6px">'+tix.filter(function(z){return z=="X"}).map(function(){return'<div class="chip"></div>'}).join("")+'</div></div></div>'}
+g.innerHTML=h;
+var th=$("th");th.style.display=phase=="rank"?"":"none";
+if(phase=="rank"){var L=TH.slice().sort(function(a,b){return mode=="imp"?b.imp-a.imp:b.n-a.n});
+th.innerHTML='<table><tr><th>Rank</th><th>Theme</th><th>Tickets</th><th>Customers</th><th>ARR at risk ($K)</th><th>Nearest renewal</th><th>Impact score</th></tr>'+L.map(function(t,i){return'<tr class="rw'+(selK==t.k?" sel":"")+'" onclick="stopAuto();select(\''+t.k+'\')"><td><b>'+(i+1)+'</b></td><td style="color:'+t.c+'"><b>'+t.k+'</b> '+t.name+'</td><td>'+t.n+'</td><td>'+t.cu.length+'</td><td>'+t.arr+'</td><td>'+t.ren+' d</td><td><div class="bar" style="width:'+t.imp+'%"></div>'+t.imp+'</td></tr>'}).join("")+'</table><div class="note" style="margin-top:6px">Impact score blends ARR at risk (50%), severity-weighted tickets (30%) and renewal proximity (20%). Click a row for the engineering summary.</div>'}
+var sp=$("sp"),t=TH.filter(function(z){return z.k==selK})[0];sp.style.display=t&&phase=="rank"?"":"none";
+if(t&&phase=="rank"){sp.innerHTML='<h3>Engineering-ready summary: Theme '+t.k+'</h3><div class="mono">Title: '+t.name+'\nComponent: '+t.area+'\nImpact: '+t.n+' tickets | '+t.cu.length+' customers | $'+t.arr+'K ARR at risk | nearest renewal '+t.ren+' days | impact score '+t.imp+'\nSymptom: '+t.sym+'\nReproduction:\n'+t.rep+'\nHypothesis: '+t.hyp+'\nRequested change: '+t.ask+'\nAcceptance: '+t.acc+'\nAttachments: log traces, ticket links, customer list (placeholders in this demo)</div><div class="row" style="margin-top:8px">'+(sponsored?'<span class="ok">Submitted via the enhancement-advocacy process. Priority: P1. Owner: Engineering triage. Review date set before the nearest renewal.</span>':'<button class="btn pri" onclick="stopAuto();sponsor()">Sponsor to Engineering backlog</button>')+'</div>'}}
+/* Autoplay */
+var steps=[
+["m1",0,"Module 1: Sev-1 command replay. A provisioning queue stalls at a large customer on a Monday morning.",3000],
+["m1",1,"Stage 1, blast-radius triage: customer directory and HR feed are healthy, so this is not customer-side. It points to a worker-pool change.",5200],
+["m1",2,"Stage 2, the gate: first, a blind restart is tried.",2200,function(){blind()}],
+["m1",2,"Blocked. A restart could replay in-flight tasks and create duplicate entitlements. Do No Harm.",3500],
+["m1",2,"The bounded drain passes snapshot, idempotency and rollback checks, then Director approval.",3200,function(){approve()}],
+["m1",3,"Stage 3, executive update: three bullets, a plain-language impact statement, and a committed next-update time.",5500],
+["m1",4,"Stage 4: the RCA becomes playbook item PB-017 and a pre-change checklist item, so no other account repeats it.",6000],
+["m2",0,"Module 2: Thematic analysis. 42 tickets from 8 customers look unrelated.",3000,function(){phase="raw";selK=null;sponsored=false;mode="imp"}],
+["m2",0,"Grouped by symptom and signature, they collapse into three systemic themes plus a few one-offs.",3500,function(){phase="cluster"}],
+["m2",0,"Ranked by ticket count, the loudest theme comes first.",3800,function(){phase="rank";mode="count"}],
+["m2",0,"Ranked by customer impact (ARR at risk, severity, renewal proximity), a different theme leads.",4200,function(){mode="imp"}],
+["m2",0,"Opening the top theme: an engineering-ready summary with reproduction steps and acceptance criteria.",4500,function(){selK=TH.slice().sort(function(a,b){return b.imp-a.imp})[0].k}],
+["m2",0,"Sponsored to the Engineering backlog with ARR at risk attached, before the nearest renewal.",4000,function(){sponsored=true}],
+["m2",0,"Demo complete. Click any tab, button or row to explore, or press Restart demo.",1500]];
+async function startAuto(){var t=++run.tok;run.stop=false;run.paused=false;run.on=true;$("pp").textContent="Pause";
+approved=false;blinded=false;phase="raw";selK=null;sponsored=false;mode="imp";["g1","g2","g3","g4"].forEach(function(i){$(i).textContent="pending"});$("gateOut").textContent="Choose a mitigation. Nothing runs without the gate.";
+for(var i=0;i<steps.length;i++){if(t!=run.tok)return;var s=steps[i];if(cur!=s[0])tab(s[0]);if(s[0]=="m1")showStage(s[1]);if(s[4])s[4]();if(s[0]=="m2")r2();if(s[0]=="m1"&&s[1]>=3)renderUpd();
+$("pg").style.width=((i+1)/steps.length*100)+"%";nar(s[2]);await wait(s[3])}
+run.on=false;$("pp").textContent="Replay"}
+function stopAuto(){if(run.on){run.stop=true;run.tok++;run.on=false;$("pp").textContent="Replay";nar("Demo stopped. Explore freely, or press Replay.")}}
+function toggleAuto(){if(!run.on){startAuto();return}run.paused=!run.paused;$("pp").textContent=run.paused?"Resume":"Pause"}
+tab("m1");setTimeout(startAuto,900);
+</script></body></html>
